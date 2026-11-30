@@ -33,15 +33,15 @@ typedef enum {
     LV_EVENT_ALL = 0,
 
     /** Input device events*/
-    LV_EVENT_PRESSED,             /**< The object has been pressed*/
-    LV_EVENT_PRESSING,            /**< The object is being pressed (called continuously while pressing)*/
-    LV_EVENT_PRESS_LOST,          /**< The object is still being pressed but slid cursor/finger off of the object */
-    LV_EVENT_SHORT_CLICKED,       /**< The object was pressed for a short period of time, then released it. Not called if scrolled.*/
-    LV_EVENT_LONG_PRESSED,        /**< Object has been pressed for at least `long_press_time`.  Not called if scrolled.*/
-    LV_EVENT_LONG_PRESSED_REPEAT, /**< Called after `long_press_time` in every `long_press_repeat_time` ms.  Not called if scrolled.*/
-    LV_EVENT_CLICKED,             /**< Called on release if not scrolled (regardless to long press)*/
-    LV_EVENT_RELEASED,            /**< Called in every cases when the object has been released*/
-    LV_EVENT_SCROLL_BEGIN,        /**< Scrolling begins. The event parameter is a pointer to the animation of the scroll. Can be modified*/
+    LV_EVENT_PRESSED,             /**< 物体已被按下*/
+    LV_EVENT_PRESSING,            /**< 物体正在被按压（按压时连续呼叫）*/
+    LV_EVENT_PRESS_LOST,          /**< 对象仍被按下，但光标/手指已滑离对象 */
+    LV_EVENT_SHORT_CLICKED,       /**< 对象被短时间按下，然后释放。如果滚动，则不调用.*/
+    LV_EVENT_LONG_PRESSED,        /**< 对象已被按下至少“long_press_time”。滚动时不调用.*/
+    LV_EVENT_LONG_PRESSED_REPEAT, /**< 在每“long_press_repeat_time”毫秒的“long_pess_time”之后调用。滚动时不调用.*/
+    LV_EVENT_CLICKED,             /**< 如果没有滚动，则要求发布（无论是否长按）*/
+    LV_EVENT_RELEASED,            /**< 在所有情况下，当对象被释放时调用*/
+    LV_EVENT_SCROLL_BEGIN,        /**< 滚动开始。事件参数是指向滚动动画的指针。可修改*/
     LV_EVENT_SCROLL_END,          /**< Scrolling ends*/
     LV_EVENT_SCROLL,              /**< Scrolling*/
     LV_EVENT_GESTURE,             /**< A gesture is detected. Get the gesture with `lv_indev_get_gesture_dir(lv_indev_get_act());` */
