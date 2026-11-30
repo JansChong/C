@@ -138,7 +138,7 @@ void lcd_close(void)
 void add_touch_event_listener(void)
 {
 
-    // 1. 打开触摸屏, 设备名字：/dev/input/event0
+    // 1. 打开触摸屏, 设备名字：/dev/input/event6
     // 更早 终端输入 `cat /proc/bus/input/devices` 找 touchScreen 字段, 我的开发版挂载在event6
     int fd = open("/dev/input/event6", O_RDONLY);
     if (fd < 0)
