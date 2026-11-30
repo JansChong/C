@@ -10,3 +10,4 @@ add.o:add.c
 	gcc add.c -o add.o -c
 sub.o:sub.c
 	gcc sub.c -o sub.o -c
+
