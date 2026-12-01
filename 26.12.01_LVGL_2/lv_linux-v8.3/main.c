@@ -8,6 +8,9 @@
 #include <sys/time.h>
 
 #define DISP_BUF_SIZE (600 * 1024)
+// 声明内置宋体
+// LV_FONT_DECLARE(lv_font_simsun_16_cjk);
+LV_FONT_DECLARE(tingting); // 微软惊鸿字体
 
 // 导入图片
 LV_IMG_DECLARE(beijing);
@@ -102,6 +105,15 @@ int main(void)
     /*LittlevGL init*/ // 初始化内核
     lv_init();
 
+    // jc 指定整个界面的字体为宋体
+    lv_theme_t * th = lv_theme_default_init(NULL, lv_palette_main(LV_PALETTE_BLUE), lv_palette_main(LV_PALETTE_RED),
+                                            false, &tingting); // 在这里指定默认字体
+    // 验证字体是否设置生效
+    // if(th) {
+    //     printf("当前主题字体指针: %p\n", th->font_small);
+    //     printf("你的字体指针: %p\n", &tingting);
+    // }
+
     /*Linux frame buffer device init*/ // 初始化显示设备 （打开显示设备、内存映射、初始化显示缓冲区）
     fbdev_init();
 
@@ -135,6 +147,10 @@ int main(void)
     // lv_obj_t * cursor_obj = lv_img_create(lv_scr_act()); /*为光标创建图像对象 */
     // lv_img_set_src(cursor_obj, &mouse_cursor_icon);      /*设置图像源*/
     // lv_indev_set_cursor(mouse_indev, cursor_obj);        /*将图像对象连接到驱动程序*/
+
+    // 设置屏幕的字体为tingting, 让其所有子元素继承
+    lv_obj_set_style_text_font(lv_scr_act(), &tingting, 0); 
+
 
     /*Create a Demo*/
 
@@ -200,7 +216,7 @@ int main(void)
     // 给按钮添加事件
     lv_obj_add_event_cb(default_btn, event_handler, LV_EVENT_PRESSED, &param1);
     lv_obj_add_event_cb(warning_btn, event_handler, LV_EVENT_PRESSED, &param2);
-#endif
+
 
     // 创建列表组件
     lv_obj_t * list = lv_list_create(lv_scr_act());
@@ -210,16 +226,72 @@ int main(void)
     // lv_list_add_text(list, "item 1");
     // lv_list_add_text(list, "item 2");
 
-    // 添加按钮
+    // 添加列表按钮
     lv_obj_t * btn;
     btn = lv_list_add_btn(list, LV_SYMBOL_FILE, "汕尾海丰");
+    lv_obj_set_style_text_font(btn, &lv_font_simsun_16_cjk, 0); // 设置标签字体
     lv_obj_add_event_cb(btn, list_item_click, LV_EVENT_CLICKED, 1);
+
     btn = lv_list_add_btn(list, LV_SYMBOL_FILE, "重庆魁星楼");
+    lv_obj_set_style_text_font(btn, &lv_font_simsun_16_cjk, 0); // 设置标签字体
     lv_obj_add_event_cb(btn, list_item_click, LV_EVENT_CLICKED, 2);
+
     btn = lv_list_add_btn(list, LV_SYMBOL_FILE, "北京飞广州");
+    lv_obj_set_style_text_font(btn, &lv_font_simsun_16_cjk, 0); // 设置标签字体
     lv_obj_add_event_cb(btn, list_item_click, LV_EVENT_CLICKED, 3);
+
     btn = lv_list_add_btn(list, LV_SYMBOL_FILE, "成都熊猫基地");
+    lv_obj_set_style_text_font(btn, &lv_font_simsun_16_cjk, 0); // 设置标签字体
     lv_obj_add_event_cb(btn, list_item_click, LV_EVENT_CLICKED, 4);
+
+
+    // 文本输入框
+    lv_obj_t * ta = lv_textarea_create(lv_scr_act());
+    lv_obj_set_size(ta, 200, 200); // 大小
+    lv_textarea_set_placeholder_text(ta, "Please enter content...");
+    lv_textarea_set_text(ta, "AI If this trend continues, within two months, humanity will enter 2027  --  2026.12.01");
+    lv_textarea_set_one_line(ta, true);      // 单行模式
+    // lv_textarea_set_password_mode(ta, true); // 密码模式
+    lv_textarea_set_max_length(ta, 120);      // 最大长度
+    lv_obj_set_style_text_font(ta, &lv_font_montserrat_48, 0); // 设置标签字体
+    lv_obj_center(ta);
+#endif
+
+    // 账号登录注册
+    lv_obj_t * form_container = lv_obj_create(lv_scr_act());
+    lv_obj_set_size(form_container, 800, 600);
+    lv_obj_center(form_container);
+    // 开启flex布局
+    lv_obj_set_flex_flow(form_container, LV_FLEX_FLOW_COLUMN);
+    // 这里的交叉轴和多根轴线在单根轴线时交叉轴不生效, 暂时设置多根轴线和交叉轴对齐方式一致则生效
+    lv_obj_set_flex_align(form_container, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+
+    // 账号
+    lv_obj_t * account_textarea = lv_textarea_create(form_container);
+    lv_textarea_set_placeholder_text(account_textarea, "请输入账号");
+    lv_obj_set_style_width(account_textarea, 300, 0);
+
+    // 密码
+    lv_obj_t * password_textarea = lv_textarea_create(form_container);
+    lv_textarea_set_placeholder_text(password_textarea, "请输入密码");
+    lv_obj_set_style_width(password_textarea, 300, 0);
+
+    // 登录按钮
+    lv_obj_t * login_btn = lv_btn_create(form_container);
+    lv_obj_set_size(login_btn, 300, 50);
+    lv_obj_set_style_bg_color(login_btn, lv_color_hex(0x177bff), 0);
+    lv_obj_t * login_label = lv_label_create(login_btn);
+    lv_label_set_text(login_label, "登录");
+    lv_obj_center(login_label);
+
+    // 注册按钮
+    lv_obj_t * register_btn = lv_btn_create(form_container);
+    lv_obj_set_size(register_btn, 300, 50);
+    lv_obj_set_style_bg_color(register_btn, lv_color_hex(0x177bff), 0);
+    lv_obj_t * register_label = lv_label_create(register_btn);
+    lv_label_set_text(register_label, "注册");
+    lv_obj_set_style_text_font(register_btn, &tingting, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_center(register_label);
 
     /** LVGL的时基函数本质是一个虚拟时间计数器 */
     /*Handle LitlevGL tasks (tickless mode)*/
