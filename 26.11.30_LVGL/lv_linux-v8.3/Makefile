@@ -19,6 +19,7 @@ CSRCS +=$(LVGL_DIR)/mouse_cursor_icon.c
 
 OBJEXT ?= .o
 
+
 AOBJS = $(ASRCS:.S=$(OBJEXT))
 COBJS = $(CSRCS:.c=$(OBJEXT))
 
@@ -26,6 +27,11 @@ MAINOBJ = $(MAINSRC:.c=$(OBJEXT))
 
 SRCS = $(ASRCS) $(CSRCS) $(MAINSRC)
 OBJS = $(AOBJS) $(COBJS)
+
+
+#加入图片路径
+CSRCS += $(wildcard images/*.c)
+
 
 ## MAINOBJ -> OBJFILES
 

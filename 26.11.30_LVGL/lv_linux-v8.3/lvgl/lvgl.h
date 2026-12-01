@@ -18,6 +18,7 @@ extern "C" {
 #define LVGL_VERSION_PATCH 11
 #define LVGL_VERSION_INFO ""
 
+
 /*********************
  *      INCLUDES
  *********************/
@@ -130,6 +131,11 @@ static inline const char *lv_version_info(void)
 {
     return LVGL_VERSION_INFO;
 }
+
+
+
+
+
 
 #ifdef __cplusplus
 } /*extern "C"*/
