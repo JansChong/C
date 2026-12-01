@@ -9,14 +9,18 @@
 
 #define DISP_BUF_SIZE (600 * 1024)
 
+// 导入图片
 LV_IMG_DECLARE(beijing);
 LV_IMG_DECLARE(chengdu);
 LV_IMG_DECLARE(shanwei);
 LV_IMG_DECLARE(chongqing);
 
+// 图片容器
 lv_obj_t * img_component;
+// 图片路径数组
 const lv_img_dsc_t * pics[4] = {&beijing, &chengdu, &shanwei, &chongqing};
-int img_idx                  = 0;
+// 图片索引
+int img_idx = 0;
 
 // 按钮点击事件 传递的参数 类型
 typedef struct
@@ -37,6 +41,7 @@ static void event_handler(lv_event_t * e)
     // printf("%s\n", e->user_data); // 传输纯文本参数
     // printf("%s\n", lv_event_get_user_data(e)); // 等价于上面
 
+    // 获取到事件参数
     evt_obj_p param = (evt_obj_p)lv_event_get_user_data(e);
     if(param == NULL) {
         printf("没有获取到数据\n");
@@ -46,20 +51,17 @@ static void event_handler(lv_event_t * e)
     // lv_obj_set_style_bg_color(param->box, param->color, 0); // 设置盒子的背景颜色
     // lv_label_set_text(param->box_label, param->label);      // 设置盒子的文本内容
 
+    // 切换图片
     if(param->idx == -1) {
         img_idx = --img_idx < 0 ? 3 : img_idx;
-        // 上一张
-        lv_img_set_src(img_component, pics[img_idx]);
-
     } else {
         img_idx = ++img_idx % 4;
-        lv_img_set_src(img_component, pics[img_idx]);
     }
-
-    printf("hello world %d\n", param->idx);
+    // 切换图片
+    lv_img_set_src(img_component, pics[img_idx]);
+    printf("当前显示第 %d 张图片\n", img_idx + 1);
 
     lv_event_code_t code = lv_event_get_code(e);
-
     if(code == LV_EVENT_CLICKED) {
         LV_LOG_USER("Clicked");
     } else if(code == LV_EVENT_VALUE_CHANGED) {
