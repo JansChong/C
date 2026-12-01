@@ -9,18 +9,30 @@
 
 #define DISP_BUF_SIZE (600 * 1024)
 
+LV_IMG_DECLARE(beijing);
+LV_IMG_DECLARE(chengdu);
+LV_IMG_DECLARE(shanwei);
+LV_IMG_DECLARE(chongqing);
+
+lv_obj_t * img_component;
+const lv_img_dsc_t * pics[4] = {&beijing, &chengdu, &shanwei, &chongqing};
+int img_idx                  = 0;
+
+// 按钮点击事件 传递的参数 类型
 typedef struct
 {
-    char * label;
-    lv_obj_t * box;
-    lv_obj_t * box_label;
-    lv_color_t color;
+    char * label;         // 文本
+    lv_obj_t * box;       // 屏幕中心的容器
+    lv_obj_t * box_label; // 容器的内容
+    lv_color_t color;     // 容器的颜色
+
+    int idx;
+
 } evt_obj, *evt_obj_p;
 
-// 按钮点击事件的回调函数
+// 按钮点击事件的 回调函数
 static void event_handler(lv_event_t * e)
 {
-    printf("hello world\n");
 
     // printf("%s\n", e->user_data); // 传输纯文本参数
     // printf("%s\n", lv_event_get_user_data(e)); // 等价于上面
@@ -30,9 +42,21 @@ static void event_handler(lv_event_t * e)
         printf("没有获取到数据\n");
         return;
     }
-    printf("%s\n", param->label);                           // 输出描述
-    lv_obj_set_style_bg_color(param->box, param->color, 0); // 设置盒子的背景颜色
-    lv_label_set_text(param->box_label, param->label);             // 设置盒子的文本内容
+    // printf("%s\n", param->label);                           // 输出描述
+    // lv_obj_set_style_bg_color(param->box, param->color, 0); // 设置盒子的背景颜色
+    // lv_label_set_text(param->box_label, param->label);      // 设置盒子的文本内容
+
+    if(param->idx == -1) {
+        img_idx = --img_idx < 0 ? 3 : img_idx;
+        // 上一张
+        lv_img_set_src(img_component, pics[img_idx]);
+
+    } else {
+        img_idx = ++img_idx % 4;
+        lv_img_set_src(img_component, pics[img_idx]);
+    }
+
+    printf("hello world %d\n", param->idx);
 
     lv_event_code_t code = lv_event_get_code(e);
 
@@ -76,15 +100,25 @@ int main(void)
     indev_drv_1.read_cb      = evdev_read;
     lv_indev_t * mouse_indev = lv_indev_drv_register(&indev_drv_1);
 
-    /*Set a cursor for the mouse*/
-    LV_IMG_DECLARE(mouse_cursor_icon)
-    lv_obj_t * cursor_obj = lv_img_create(lv_scr_act()); /*Create an image object for the cursor */
-    lv_img_set_src(cursor_obj, &mouse_cursor_icon);      /*Set the image source*/
-    lv_indev_set_cursor(mouse_indev, cursor_obj);        /*Connect the image  object to the driver*/
+    /*为鼠标设置光标*/
+    // LV_IMG_DECLARE(mouse_cursor_icon)
+    // lv_obj_t * cursor_obj = lv_img_create(lv_scr_act()); /*为光标创建图像对象 */
+    // lv_img_set_src(cursor_obj, &mouse_cursor_icon);      /*设置图像源*/
+    // lv_indev_set_cursor(mouse_indev, cursor_obj);        /*将图像对象连接到驱动程序*/
 
     /*Create a Demo*/
-    // lv_demo_widgets();
-    // lv_demo_music();
+
+    /* 3. 依次创建 4 个图片控件 */
+    // pics[4] = {&beijing, &chengdu, &shanwei, &chongqing};
+    // for (int i = 0; i < 4; i++) {
+    //     lv_obj_t * img = lv_img_create(cont);
+    //     lv_img_set_src(img, pics[i]);
+    // }
+    // 创建图片组件
+    img_component = lv_img_create(lv_scr_act());
+    // 设置图片显示数据
+    lv_img_set_src(img_component, pics[img_idx]);
+    lv_obj_set_size(img_component, 1024, 600);
 
     // 创建按钮组件
     lv_obj_t * default_btn = lv_btn_create(lv_scr_act()); // lv_scr_act() 获取当前屏幕对象
@@ -106,44 +140,41 @@ int main(void)
     lv_obj_center(label2);                            // 居中按钮标签
 
     // 在活跃屏幕 创建 新对象 box
-    lv_obj_t * box = lv_obj_create(lv_scr_act());
-    lv_obj_set_size(box, 300, 300);
-    lv_obj_set_style_bg_color(box, lv_color_hex(0xffffff), 0);
-    lv_obj_align(box, LV_ALIGN_CENTER, 0, 0);
+    // lv_obj_t * box = lv_obj_create(lv_scr_act());
+    // lv_obj_set_size(box, 300, 300);
+    // lv_obj_set_style_bg_color(box, lv_color_hex(0xffffff), 0);
+    // lv_obj_align(box, LV_ALIGN_CENTER, 0, 0);
 
+    // 创建标签(label)组件
     // 在box中创建 label
-    lv_obj_t * box_label = lv_label_create(box);
-    lv_label_set_long_mode(box_label, LV_LABEL_LONG_SCROLL); // 设置长文本模式
-    lv_obj_set_size(box_label, 300, 16);
-    // lv_obj_set_pos()
-    lv_obj_set_style_text_font(box_label, &lv_font_montserrat_16, 0); // 设置标签字体
-    lv_label_set_text(box_label, "");                                 // 设置文本内容
-    lv_obj_center(box_label);                                         // 文本居中
-
-    // 创建标签组件
+    // lv_obj_t * box_label = lv_label_create(box);
+    // lv_label_set_long_mode(box_label, LV_LABEL_LONG_SCROLL); // 设置长文本模式
+    // lv_obj_set_size(box_label, 300, 16);
+    // // lv_obj_set_pos()
+    // lv_obj_set_style_text_font(box_label, &lv_font_montserrat_16, 0); // 设置标签字体
+    // lv_label_set_text(box_label, "");                                 // 设置文本内容
+    // lv_obj_center(box_label);                                         // 文本居中
 
     static evt_obj param1;
-    param1.label     = "1The left button is pressed1The left button is pressed1The left button is pressed1The left button is pressed";
-    param1.box       = box;
-    param1.box_label = box_label;
-    param1.color     = lv_color_hex(0x177bff);
+    // param1.label = "1The left button is pressed1The left button is pressed1The left button is pressed1The left button
+    // is pressed"; param1.box       = box; param1.box_label = box_label; param1.color     = lv_color_hex(0x177bff);
+    param1.idx = -1;
 
     static evt_obj param2;
-    param2.label     = "2The button on the right is pressed2The button on the right is pressed2The button on the right is pressed2The button on the right is pressed";
-    param2.box       = box;
-    param2.box_label = box_label;
-    param2.color     = lv_color_hex(0xff0000);
+    // param2.label = "2The button on the right is pressed2The button on the right is pressed2The button on the right is
+    // pressed"; param2.box       = box; param2.box_label = box_label; param2.color     = lv_color_hex(0xff0000);
+    param2.idx = 1;
 
     // 给按钮添加事件
     lv_obj_add_event_cb(default_btn, event_handler, LV_EVENT_PRESSED, &param1);
     lv_obj_add_event_cb(warning_btn, event_handler, LV_EVENT_PRESSED, &param2);
 
+    /** LVGL的时基函数本质是一个虚拟时间计数器 */
     /*Handle LitlevGL tasks (tickless mode)*/
     while(1) {
         lv_timer_handler();
         usleep(5000);
     }
-
     return 0;
 }
 
