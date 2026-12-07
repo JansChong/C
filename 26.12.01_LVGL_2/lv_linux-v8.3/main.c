@@ -72,12 +72,12 @@ static void event_handler(lv_event_t * e)
     // 测试文件能否打开
     lv_fs_file_t f;
     lv_fs_res_t res = lv_fs_open(&f, "A:/mycode/images/beijing.bmp", LV_FS_MODE_RD);
-    if(res == LV_FS_RES_OK) {
-        printf("文件打开成功！\n");
-        lv_fs_close(&f);
-    } else {
-        printf("文件打开失败，错误码: %d\n", res);
-    }
+    // if(res == LV_FS_RES_OK) {
+    //     printf("文件打开成功！\n");
+    //     lv_fs_close(&f);
+    // } else {
+    //     printf("文件打开失败，错误码: %d\n", res);
+    // }
 
     lv_event_code_t code = lv_event_get_code(e);
     if(code == LV_EVENT_CLICKED) {
@@ -149,8 +149,7 @@ int main(void)
     // lv_indev_set_cursor(mouse_indev, cursor_obj);        /*将图像对象连接到驱动程序*/
 
     // 设置屏幕的字体为tingting, 让其所有子元素继承
-    lv_obj_set_style_text_font(lv_scr_act(), &tingting, 0); 
-
+    lv_obj_set_style_text_font(lv_scr_act(), &tingting, 0);
 
     /*Create a Demo*/
 
@@ -162,30 +161,7 @@ int main(void)
     // }
 
 #if 0 
-    // 创建图片组件
-    img_component = lv_img_create(lv_scr_act());
-    // 设置图片显示数据
-    lv_img_set_src(img_component, pics[img_idx]);
-    lv_obj_set_size(img_component, 1024, 600);
-
-    // 创建按钮组件
-    lv_obj_t * default_btn = lv_btn_create(lv_scr_act()); // lv_scr_act() 获取当前屏幕对象
-    lv_obj_set_size(default_btn, 140, 50);                // 设置按钮大小
-    lv_obj_set_style_bg_color(default_btn, lv_color_hex(0x177bff), LV_STATE_DEFAULT);
-    lv_obj_align(default_btn, LV_ALIGN_LEFT_MID, 0, 0); // 居中对齐
-    // lv_obj_set_pos(default_btn, -20, 0);
-    lv_obj_t * label1 = lv_label_create(default_btn); // 创建按钮标签
-    lv_label_set_text(label1, "default button");      // 设置按钮标签文本
-    lv_obj_center(label1);                            // 居中按钮标签
-
-    lv_obj_t * warning_btn = lv_btn_create(lv_scr_act());
-    lv_obj_set_size(warning_btn, 140, 50);
-    lv_obj_set_style_bg_color(warning_btn, lv_color_hex(0xff0000), LV_STATE_DEFAULT);
-    lv_obj_align(warning_btn, LV_ALIGN_RIGHT_MID, 0, 0);
-    // lv_obj_set_pos(warning_btn, 20, 0);
-    lv_obj_t * label2 = lv_label_create(warning_btn); // 创建按钮标签
-    lv_label_set_text(label2, "warning button");      // 设置按钮标签文本
-    lv_obj_center(label2);                            // 居中按钮标签
+   
 
     // 在活跃屏幕 创建 新对象 box
     // lv_obj_t * box = lv_obj_create(lv_scr_act());
@@ -203,19 +179,7 @@ int main(void)
     // lv_label_set_text(box_label, "");                                 // 设置文本内容
     // lv_obj_center(box_label);                                         // 文本居中
 
-    static evt_obj param1;
-    // param1.label = "1The left button is pressed1The left button is pressed1The left button is pressed1The left button
-    // is pressed"; param1.box       = box; param1.box_label = box_label; param1.color     = lv_color_hex(0x177bff);
-    param1.idx = -1;
-
-    static evt_obj param2;
-    // param2.label = "2The button on the right is pressed2The button on the right is pressed2The button on the right is
-    // pressed"; param2.box       = box; param2.box_label = box_label; param2.color     = lv_color_hex(0xff0000);
-    param2.idx = 1;
-
-    // 给按钮添加事件
-    lv_obj_add_event_cb(default_btn, event_handler, LV_EVENT_PRESSED, &param1);
-    lv_obj_add_event_cb(warning_btn, event_handler, LV_EVENT_PRESSED, &param2);
+   
 
 
     // 创建列表组件
@@ -257,9 +221,40 @@ int main(void)
     lv_obj_center(ta);
 #endif
 
-    // 账号登录注册
-    lv_obj_t * form_container = lv_obj_create(lv_scr_act());
-    lv_obj_set_size(form_container, 800, 600);
+    // 设置tabview
+    lv_obj_t * tabview = lv_tabview_create(lv_scr_act(), LV_DIR_LEFT, 80);
+    lv_obj_set_size(tabview, 1024, 600);
+    lv_obj_center(tabview);
+
+    // 创建tab
+    lv_obj_t * tabbar_login = lv_tabview_add_tab(tabview, "登录");
+    lv_obj_t * tabbar_img   = lv_tabview_add_tab(tabview, "图片");
+    lv_obj_t * tabbar_demo  = lv_tabview_add_tab(tabview, "演示");
+    lv_obj_t * tabbar_mine  = lv_tabview_add_tab(tabview, "我的");
+
+    // 在演示页创建label
+    lv_obj_t * label_3 = lv_label_create(tabbar_demo);
+    // 给label设置文本 加入到演示页
+    lv_label_set_text(label_3, "这是第一个选项卡\n\n"
+                               "如果选项卡的\n"
+                               "内容\n"
+                               "也变得\n"
+                               "比\n"
+                               "容器\n"
+                               "更长\n"
+                               "然后它\n"
+                               "会自动地\n"
+                               "变成\n"
+                               "可滚动。\n"
+                               "\n"
+                               "\n"
+                               "\n"
+                               "你能看到吗？");
+    lv_obj_center(label_3);
+
+    // 在登录页 创建表单容器： 账号登录注册
+    lv_obj_t * form_container = lv_obj_create(tabbar_login);
+    lv_obj_set_size(form_container, 944, 600);
     lv_obj_center(form_container);
     // 开启flex布局
     lv_obj_set_flex_flow(form_container, LV_FLEX_FLOW_COLUMN);
@@ -292,6 +287,45 @@ int main(void)
     lv_label_set_text(register_label, "注册");
     lv_obj_set_style_text_font(register_btn, &tingting, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_center(register_label);
+
+    // 在图片页面 创建图片组件
+    img_component = lv_img_create(tabbar_img);
+    // 设置图片显示数据
+    lv_img_set_src(img_component, pics[img_idx]);
+    lv_obj_set_size(img_component, 944, 600);
+
+    // 创建按钮组件
+    lv_obj_t * default_btn = lv_btn_create(img_component); // img_component 获取当前屏幕对象
+    lv_obj_set_size(default_btn, 140, 50);                 // 设置按钮大小
+    lv_obj_set_style_bg_color(default_btn, lv_color_hex(0x177bff), LV_STATE_DEFAULT);
+    lv_obj_align(default_btn, LV_ALIGN_LEFT_MID, 0, 0); // 居中对齐
+    // lv_obj_set_pos(default_btn, -20, 0);
+    lv_obj_t * label1 = lv_label_create(default_btn); // 创建按钮标签
+    lv_label_set_text(label1, "上一张");              // 设置按钮标签文本
+    lv_obj_center(label1);                            // 居中按钮标签
+
+    lv_obj_t * warning_btn = lv_btn_create(img_component);
+    lv_obj_set_size(warning_btn, 140, 50);
+    lv_obj_set_style_bg_color(warning_btn, lv_color_hex(0xff0000), LV_STATE_DEFAULT);
+    lv_obj_align(warning_btn, LV_ALIGN_RIGHT_MID, -10, 0);
+    // lv_obj_set_pos(warning_btn, 20, 0);
+    lv_obj_t * label2 = lv_label_create(warning_btn); // 创建按钮标签
+    lv_label_set_text(label2, "下一张");              // 设置按钮标签文本
+    lv_obj_center(label2);                            // 居中按钮标签
+
+    static evt_obj param1;
+    // param1.label = "1The left button is pressed1The left button is pressed1The left button is pressed1The left button
+    // is pressed"; param1.box       = box; param1.box_label = box_label; param1.color     = lv_color_hex(0x177bff);
+    param1.idx = -1;
+
+    static evt_obj param2;
+    // param2.label = "2The button on the right is pressed2The button on the right is pressed2The button on the right is
+    // pressed"; param2.box       = box; param2.box_label = box_label; param2.color     = lv_color_hex(0xff0000);
+    param2.idx = 1;
+
+    // 给按钮添加事件
+    lv_obj_add_event_cb(default_btn, event_handler, LV_EVENT_PRESSED, &param1);
+    lv_obj_add_event_cb(warning_btn, event_handler, LV_EVENT_PRESSED, &param2);
 
     /** LVGL的时基函数本质是一个虚拟时间计数器 */
     /*Handle LitlevGL tasks (tickless mode)*/
