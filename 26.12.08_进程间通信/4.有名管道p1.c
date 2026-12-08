@@ -23,7 +23,7 @@ int main()
         // #include <sys/stat.h>
     // 函数原型
         // int mkfifo(const char *pathname, mode_t mode);
-    // 说明：mkfifo() 会依参数 pathname 的名称建立一个新的 FIFO 文件，而参数 mode 则为该 FIFO 文件的权限 (mode 的设置请参考 chmod(2))。另外，如果 FIFO 文件系统中已存在同名的文件，则 mkfifo() 会失败返回，并返回 EEXIST 错误代码。
+    // 说明：mkfifo() 会依参数 pathname 的名称建立一个新的 FIFO 文件，而参数 mode (比如0777权限) 则为该 FIFO 文件的权限 (mode 的设置请参考 chmod(2))。另外，如果 FIFO 文件系统中已存在同名的文件，则 mkfifo() 会失败返回，并返回 EEXIST 错误代码。
     // 返回值：成功则返回 0，失败返回 -1，错误原因存于 errno。
 
 
