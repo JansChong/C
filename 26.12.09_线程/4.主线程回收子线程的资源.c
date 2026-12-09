@@ -19,13 +19,22 @@ int pthread_join(pthread_t tid, void **val);
 return 成功返回0，失败返回错误码。
 #endif
 
-
+void my_thread(viod *arg)
+{
+    printf("子线程正在运行\n");
+    sleep(2);
+    // 线程退出
+    pthread_exit();
+}
 
 int main(int argc, char const *argv[])
 {
 
+    // 1. 创建线程
+    pthread_t tid;
+
+    // 创建子线程(线程id, 线程属性, 线程函数, 线程函数的参数)
+    pthread_create(&tid, NULL, my_thread, NULL);
+
     // 如果子线程没有结束，pthread_join 会阻塞，等待子线程结束
-    
-    
-    
 }

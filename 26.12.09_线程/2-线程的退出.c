@@ -11,6 +11,7 @@
 void pthread_exit(void *retval);
 
 其中，参数retval是线程的返回值，对应线程执行函数的返回值。若线程没有数据可返回则可写成NULL。
+这个线程的返回值可以通过pthread_join()来获取。
 
 注意此函数与exit的区别：
 pthread_exit(): 退出当前线程
