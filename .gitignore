@@ -10,6 +10,7 @@ Release/
 *.map
 *.lst
 
+
 # Keil / IAR 等 IDE
 *.uvguix.*
 *.bak
@@ -24,3 +25,6 @@ Release/
 
 # 厂商 SDK(按需,体积大就排除)
 # Drivers/STM32_xx_HAL_Driver/
+
+
+*.mp3
