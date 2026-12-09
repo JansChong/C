@@ -44,5 +44,5 @@ int main(int argc, char const *argv[])
     // 如果子线程没有结束，pthread_join 会阻塞，等待子线程结束
     pthread_join(tid, &res);
 
-    printf("接收到子进程退出传递过来的消息 %s\n", (char *)res);
+    printf("接收到子进程退出传递过来的消息: %s\n", (char *)res);
 }
