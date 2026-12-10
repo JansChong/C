@@ -33,7 +33,7 @@ void *my_thread(void *arg)
     while (1)
     {
         printf("子线程运行中\n");
-        sleep(1);
+        sleep(1);//取消点
     }
 
     pthread_exit("exit message!");
@@ -69,7 +69,7 @@ int main(int argc, char const *argv[])
     {
         printf("回收子线程成功\n");
 
-        printf("子线程的退出值是: %s\n", (char *)retval); // 响应时 段错误: 获取不到子线程的退出值, 因为子线程响应取消, 是没有用 exit或return 携带退出值的
+        printf("子线程的退出值是: %s\n", (char *)retval); // 响应取消时,  段错误: 获取不到子线程的退出值, 因为子线程响应取消, 是没有用 exit或return 携带退出值的
     }
 
     printf("主线程结束\n");
