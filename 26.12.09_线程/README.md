@@ -1,3 +1,6 @@
+进程控制块: PCB
+线程控制块: TCB
+
 
 进程控制块是什么？
 进程控制块（Process Control Block，简称 PCB），在 Linux 等操作系统中也常被称为任务控制块（Task Control Block, TCB），它是操作系统为了管理和控制进程而专门设计的一个数据结构。

@@ -41,6 +41,11 @@ void *my_thread(void *arg)
         sleep(1);
         printf("子线程正在运行\n");
     }
+
+    // 子线程退出, 这里被循环阻塞了, 不会执行退出, 也没有值传递到外面
+    pthread_exit("子线程传递值出去外面");
+    
+    // 不过子线程在外面被cancel取消了, 所以还是没有值传递到外面
 }
 
 int main(int argc, char const *argv[])
@@ -60,6 +65,13 @@ int main(int argc, char const *argv[])
     {
         printf("取消成功\n");
     }
+
+    void *res;
+    ret = pthread_join(tid, &res);
+    if(ret == 0){
+        printf("join回收线程资源成功\n");
+    }
+    printf("接收到子资源传递到外面的值 %s\n", (char *)res); // 段错误:  因为子线程被cancel取消了，所以子线程无退出值
 
     printf("主线程结束\n");
     getchar(); // 阻塞等待
