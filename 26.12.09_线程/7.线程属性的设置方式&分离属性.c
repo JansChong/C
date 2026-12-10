@@ -8,6 +8,8 @@
 
 void *my_thread(void *arg)
 {
+    // sleep(1);
+    return NULL;
 }
 
 int main()
@@ -33,6 +35,14 @@ int main()
     // 4. 销毁线程属性变量
     pthread_attr_destroy(&attr);
 
-
     // 此时,这个属性是分离的, 无法被接合
+    int ret = pthread_join(tid, NULL);
+    if (ret == 0)
+    {
+        printf("成功接合子线程, 释放子线程的资源\n");
+    }
+    else
+    {
+        printf("接合失败\n");
+    }
 }

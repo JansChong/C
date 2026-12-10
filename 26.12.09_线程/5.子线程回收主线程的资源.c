@@ -22,10 +22,7 @@ void *my_thread(void *arg)
     void *res;
     // 如果指定线程没有结束，pthread_join 会阻塞，等待指定线程结束
     pthread_join(_tid, &res);
-    printf("接收到主进程退出传递过来的消息: %s\n", (char *)res);
-
-    // pthread_exit("hello world 666"); // pthread_exit函数 括号内的参数可以被 join 获取到
-    // return "hello world 666"; // 线程函数return的值，也可以被 join 函数获取到
+    printf("接收到主线程退出传递过来的消息: %s\n", (char *)res);
 
     exit(0);
 }
@@ -37,10 +34,13 @@ int main(int argc, char const *argv[])
 
     // 1. 创建线程
     pthread_t tid;
-
     // 创建子线程(线程id, 线程属性, 线程函数, 线程函数的参数)
     pthread_create(&tid, NULL, my_thread, NULL);
 
     sleep(5); // 过5秒退出主线程
     pthread_exit("主线程已经退出,over over");
+
+
+    // 因为主线程已经退出, 所以程序没有执行完
+    printf("这句话不会输出\n");
 }
