@@ -22,6 +22,8 @@ int main()
     pthread_attr_init(&attr);
 
     // 2. 设置线程属性 -- 有get和set两类函数
+    // pthread_attr_set*
+    // pthread_attr_get*
 
     // 比如: 这里用set函数, 设置 线程的 分离或接合 属性
     // 函数原型: pthread_attr_setdetachstate("属性变量", "分离属性 或 接合属性");
