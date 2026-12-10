@@ -29,7 +29,7 @@ void *my_thread(void *arg)
 
 int main(int argc, char const *argv[])
 {
-    // 获取主线程id
+    // pthread_self() 返回调用线程的线程id
     _tid = pthread_self();
 
     // 1. 创建线程

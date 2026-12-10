@@ -73,3 +73,8 @@ int main(int argc, char const *argv[])
         sleep(1);
     }
 }
+
+
+// 9 和 19 号信号无法捕获、处理
+
+// 拓展:  共享内存、 消息队列、 信号量集、套接字

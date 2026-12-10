@@ -21,7 +21,7 @@ int main()
     pthread_attr_t attr;
     pthread_attr_init(&attr);
 
-    // 2. 设置线程属性 -- 有get和set两类函数
+    // 2. 设置线程属性 -- 有get和set两类函数, 属性有很多(看youdao笔记)
     // pthread_attr_set*
     // pthread_attr_get*
 
