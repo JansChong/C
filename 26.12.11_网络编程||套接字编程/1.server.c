@@ -1,0 +1,94 @@
+#include <stdio.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <netinet/ip.h> /* superset of previous */
+#include <arpa/inet.h>
+#include <unistd.h>
+
+// 服务器端口号
+#define SERVER_PORT 50000
+#define SERVER_IP "192.168.63.71"
+
+int main(int argc, char const *argv[])
+{
+
+      // 1. 创建套接字, 成功返回网络通信对象, 失败返回-1
+      int server_fd = socket(AF_INET, SOCK_STREAM, 0);
+      if (server_fd == -1)
+      {
+            perror("创建套接字失败");
+            return -1;
+      }
+
+      // 2. 绑定服务器的IP和端口
+
+      // 定义 服务器的IP与端口 的结构体
+      struct sockaddr_in s_addr;
+      s_addr.sin_family = AF_INET;                   // ipv4
+      s_addr.sin_port = htons(SERVER_PORT);          // 本地端口转网络端口
+      s_addr.sin_addr.s_addr = inet_addr(SERVER_IP); // 设置IP地址 -- inet_addr() 参数cp所指的网络地址"字符串" 转换成网络所使用的二进制数字
+
+      // 绑定IP和端口
+      int ret = bind(server_fd, (struct sockaddr *)&s_addr, sizeof(s_addr));
+      // 返回值：成功则返回 0，失败返回 -1, 错误原因存于 errno 中
+      if (ret == -1)
+      {
+            perror("绑定失败");
+            return -1;
+      }
+
+      // 3. 开启监听
+      ret = listen(server_fd, 5);
+      // 成功  0  失败  -1
+      if (ret == -1)
+      {
+            perror("监听失败");
+            return -1;
+      }
+    
+
+      int new_fd;
+      while (1)
+      {
+            printf("监听中, 等待客户端连接\n");
+
+            // 4. accept 接收客户端链接请求
+            struct sockaddr_in c_addr;      // 准备结构体 接收 客户端的地址
+            socklen_t len = sizeof(c_addr); // 客户端地址的大小
+
+            // accept函数返回和客户端连接的文件描述符, 后续的通信使用该文件描述符
+            new_fd = accept(server_fd, (struct sockaddr *)&c_addr, &len);
+            if (new_fd == -1)
+            {
+                  perror("客户端连接失败");
+                  // return -1; // ?? 只要有一个客户端连接失败, 整个服务器就关闭 ??
+                  continue;
+            }
+            else
+            {
+                  // 将参数 in 所指的网络二进制的数字转换成网络地址，然后将指向此"网络地址字符串"的指针返回
+                  printf("有客户端连接: client ip:%s, client port:%d\n", inet_ntoa(c_addr.sin_addr), ntohs(c_addr.sin_port));
+            }
+
+            // 5. 通信
+            char buf[1024] = {0};
+            
+            read(new_fd, buf, sizeof(buf));
+            // recv(new_fd, buf, sizeof(buf), 0);  // 这两个是同一个动作的两种写法，效果完全一样 。
+
+            // `read` 传给内核时 flags 恒为 0，等价于`recv(fd, buf, size, 0)` 。所以你注释掉`recv` 用`read` ，行为一模一样。
+            // 平时 flags 填 0，两者无区别。但有些特殊操作 只有 recv 能干 ，比如：
+            // flags                      作用 
+            // `MSG_DONTWAIT`             这一次读 不阻塞 ，没数据就立刻返回 -1（errno = EAGAIN） 
+            // `MSG_PEEK`                 偷看 数据但不取走，缓冲区里还留着，下次还能读 
+            // `MSG_WAITALL`              不读满 size 个字节不罢休
+
+
+            printf("接收到客户端的数据: %s\n", buf);
+      }
+
+      // 6. 关闭套接字
+      close(new_fd);
+      close(server_fd);
+      return 0;
+}

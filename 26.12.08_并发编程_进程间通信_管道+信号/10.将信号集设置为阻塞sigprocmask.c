@@ -47,7 +47,5 @@ int main(int argc, char const *argv[])
 
     // 不让程序结束， 看看信号是否 阻塞和非阻塞
     while (1);
-
     return 0;
-    
 }
