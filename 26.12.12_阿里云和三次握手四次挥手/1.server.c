@@ -32,7 +32,7 @@ int main(int argc, char const *argv[])
             return -1;
       }
 
-      // 允许端口立即复用，避免"地址已被占用"的报错
+      // 端口复用: 允许端口立即复用，避免"地址已被占用"的报错
       int opt = 1;
       setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
