@@ -43,16 +43,22 @@ int main(int argc, char const *argv[])
             printf("连接服务器成功: server ip:%s, server port:%d\n", inet_ntoa(s_addr.sin_addr), ntohs(s_addr.sin_port));
       }
 
-      // 5. 通信
-      char buf[1024] = "你好世界";
-      
-      // 发送数据
-      send(client_fd, buf, strlen(buf), 0);
-      // write(client_fd, buf, strlen(buf));  // 效果一样的， flags 为 0 时`send` 和`write`
+      while (1)
+      {
+            // 3. 通信
+            char buf[1024] = {0};
 
-      printf("发送给客户端的数据: %s\n", buf);
+            printf("请输入要发送的数据:\n");
+            fgets(buf, 1024, stdin);
 
-      // 6. 关闭套接字
+            // 发送数据
+            send(client_fd, buf, strlen(buf), 0);
+            // write(client_fd, buf, strlen(buf));  // 效果一样的， flags 为 0 时`send` 和`write`
+
+            printf("发送给客户端的数据: %s\n", buf);
+      }
+
+      // 4. 关闭套接字
       close(client_fd);
       return 0;
 }
