@@ -7,7 +7,7 @@
 
 // 服务器端口号
 #define SERVER_PORT 50000
-#define SERVER_IP "192.168.63.71"
+#define SERVER_IP "192.168.63.74"
 
 int main(int argc, char const *argv[])
 {

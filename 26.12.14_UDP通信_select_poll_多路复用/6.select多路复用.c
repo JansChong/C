@@ -15,6 +15,8 @@
 #define SERVER_PORT 50000
 #define SERVER_IP "192.168.63.71"
 
+struct timeval tv;  // 超时结构体
+
 #if 0
 头文件
 /* 根据POSIX.1-2001标准 */
@@ -136,8 +138,14 @@ int main(int argc, char const *argv[])
                   }
             }
 
+            // 设置超时时间
+            // struct timeval tv; 结构体定义不要放在循环里面
+            tv.tv_sec = 2;  // 2秒
+            tv.tv_usec = 0; // 微妙
+            // 使用时需要取地址
+
             // 调用select函数 监听文件描述符集合 (此描述符集只关注读!)
-            int ret = select(max_fd + 1, &readfds, NULL, NULL, NULL); // 最后一个参数是超时时间
+            int ret = select(max_fd + 1, &readfds, NULL, NULL, NULL); // 最后一个参数是超时时间的结构体地址
             //  返回值: 成功大于0  超时等于 0   失败-1
             if (ret == -1)
             {
@@ -149,7 +157,7 @@ int main(int argc, char const *argv[])
                   // 虽然这里没有设置超时时间, 但是也留着吧
                   printf("timeout");
                   continue;
-            } 
+            }
             // else > 0, 即 有活跃的 文件描述符
             // ③内核(select)检查完后会修改这个集合，只剩活跃的fd (活跃的fd包括: 1.server_fd来新连接,  2.new_fd来新消息)
             // 一次select返回可能有好几个客户端同时发来了数据,  如果已经处理了, 那么活跃的fd会被取消; 如果一次只处理一个, 那么剩下的未处理的会在下次select继续报告活跃!
@@ -157,7 +165,7 @@ int main(int argc, char const *argv[])
 
             // 1. 有客户端连接
             // int FD_ISSET(int fd, fd_set *set);  判断fd是否为活跃状态(只关注读)  如果活跃返回真
-            if ( FD_ISSET(server_fd, &readfds) )
+            if (FD_ISSET(server_fd, &readfds))
             {
                   // 新连接的 客户端fd
                   int new_fd = accept(server_fd, (struct sockaddr *)&c_addr, &len);
@@ -190,7 +198,7 @@ int main(int argc, char const *argv[])
                   char buf[1024] = {0};
 
                   // FD_ISSET() 判断 fd 是否为活跃状态 -- 有客户端发送数据
-                  if (fd_array[i] != -1 && FD_ISSET(fd_array[i], &readfds) )
+                  if (fd_array[i] != -1 && FD_ISSET(fd_array[i], &readfds))
                   {
                         bzero(buf, sizeof(buf)); // 清0
                         int ret = recv(fd_array[i], buf, sizeof(buf) - 1, 0);
@@ -213,7 +221,6 @@ int main(int argc, char const *argv[])
                         }
                   }
             }
-          
       }
 
       // 6. 关闭套接字

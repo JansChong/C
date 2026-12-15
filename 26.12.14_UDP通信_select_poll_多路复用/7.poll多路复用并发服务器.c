@@ -72,18 +72,19 @@ int main(int argc, char const *argv[])
       // 初始化数组
       for (int i = 0; i < 1024; i++)
       {
-            fds[i].fd = -1;
-            fds[i].events = 0;
-            fds[i].revents = 0; // 返回结果存储在这里
+            fds[i].fd = -1; 
+            fds[i].events = 0; 
+            fds[i].revents = 0;  // 返回结果存储在这里
       }
 
       // short events;
       //       POLLIN: 读就绪 👍
       //       POLLOUT: 写就绪
       //       POLLPRI: 异常就绪
+
       // 将s_fd 加入数组中监听
       fds[0].fd = s_fd;
-      fds[0].events = POLLIN; // 读就绪
+      fds[0].events = POLLIN; // 监听 读就绪
 
       // ********************************
 
@@ -92,7 +93,7 @@ int main(int argc, char const *argv[])
       socklen_t len = sizeof(c_addr); // 客户端地址的大小
       while (1)
       {
-            // 调用poll函数 监听文件描述符集合
+            // 调用poll函数 监听文件描述符数组 , 看数组中是否有活跃的文件描述符
             int ret = poll(fds, 1024, -1);
             //  返回值: 成功大于0  超时等于 0   失败-1
             if (ret == -1)
@@ -108,14 +109,13 @@ int main(int argc, char const *argv[])
 
             // 否则: 如果处理有活动的文件描述符 (socket有新连接)
             // 1. 有客户端连接
-            // int  FD_ISSET(int fd, fd_set *set);  判断 fd 是否为活跃状态    是返回真  / 否返回假
 
             // `&` 的本质是"掩码过滤" ——像验钞灯照一下，有那个印记就留下，没有就变 0。它 只回答"POLLIN 这一位有没有亮" ，完全不管其他位亮不亮。
             // revents = 16 = 0b 1 0 0 0 0 (6个信号 只有 POLLHUP 亮)
             // POLLIN  = 1  = 0b 0 0 0 0 1 
             // ─────────────────────────────────────────────────────────────────────
             // & 的结果      = 0b 0 0 0 0 0 = 0 ✅ 结果是 0 → POLLIN 没亮，正确排除
-            if (fds[0].revents & POLLIN)
+            if (fds[0].revents & POLLIN) // fds[0].revents是返回的事件, 如果和POLLIN(读就绪) 位与(&) 为真, 即活跃, 此时fds[0].fd是s_fd(socket套接字描述符), s_fd活跃表示有新连接
             {
                   // 新连接的 客户端fd
                   int new_fd = accept(s_fd, (struct sockaddr *)&c_addr, &len);
@@ -129,25 +129,27 @@ int main(int argc, char const *argv[])
                   // 将参数 in 所指的网络二进制的数字转换成网络地址，然后将指向此"网络地址字符串"的指针返回
                   printf("有客户端连接: client ip:%s, client port:%d\n", inet_ntoa(c_addr.sin_addr), ntohs(c_addr.sin_port));
 
-                  // 将新接入的客户端文件描述符存放到数组中, 放入数组的-1的位置 
+                  // 遍历数组每一项
                   for (int i = 0; i < 1024; i++)
                   {
+                        // 将新接入的客户端文件描述符存放到数组中, 放入数组的-1的位置 
                         if (fds[i].fd == -1)
                         {
                               fds[i].fd = new_fd;
                               fds[i].events = POLLIN;  // 监听这个客户端的可读事件
-                              break;
+                              break; //一个新连接插入一次
                         }
                   }
             }
 
-            // 2. 有客户端发送数据 (0是s_fd有没有新连接, 1以后有没有新数据发过来)
+            // 2. 遍历所有数组, 看看有没有客户端发送新数据 (0是s_fd有没有新连接, 1以后有没有新数据发过来)
             for (int i = 1; i < 1024; i++)
             {
                   char buf[1024] = {0};
 
                   // 判断 fd 是否为活跃状态 -- 有客户端发送数据
-                  if (fds[i].fd != -1 && (fds[i].revents & POLLIN))
+                  // fds[i].revents(返回的事件) 和 POLLIN(读就绪) 位与(&) 为真, 即活跃
+                  if (fds[i].fd != -1 && (fds[i].revents & POLLIN)) 
                   {
                         bzero(buf, sizeof(buf)); // 清0
 
