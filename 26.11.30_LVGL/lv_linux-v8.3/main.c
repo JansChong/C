@@ -95,7 +95,7 @@ int main(void)
 
     evdev_init(); // 初始化输入设备 触摸屏  -- TODO  event10 -> event6
     static lv_indev_drv_t indev_drv_1;
-    lv_indev_drv_init(&indev_drv_1); /*Basic initialization*/
+    lv_indev_drv_init(&indev_drv_1); /*Basic initialization*/x
     indev_drv_1.type = LV_INDEV_TYPE_POINTER;
 
     /*This function will be called periodically (by the library) to get the mouse position and state*/

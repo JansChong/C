@@ -19,6 +19,9 @@ C语言&amp;嵌入式学习
 沈华龙: 【有道云笔记】GZ2634
 https://share.note.youdao.com/s/AMtJbdk8
 
+张曙光: 【有道云笔记】C++ QT
+https://share.note.youdao.com/s/WJtghstA
+
 
 1BIT, 1BYTE, 1KB, 1MB, 1GB, 1TB
 mac连接开发板: 
