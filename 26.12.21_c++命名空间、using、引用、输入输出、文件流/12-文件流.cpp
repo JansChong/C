@@ -7,7 +7,7 @@ using namespace std;
 
 int main()
 {
-      fstream file("test.txt", ios::in | ios::out); // 打开文件
+      fstream file("test.txt", ios::in | ios::out | ios::binary); // 以二进制流 打开文件
       /**
        * ios::in  以读方式打开文件
        * ios::out  以写方式打开文件
@@ -44,9 +44,3 @@ int main()
 
       return 0;
 }
-
-// 作业:
-// 查询string相关知识点
-// using在c++11版本之后引入了什么新的特性
-// 总结引用和指针的区别
-// 通过文件流, 实现对一个文件的拷贝

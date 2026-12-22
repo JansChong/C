@@ -1,0 +1,68 @@
+/**
+ *
+ * 面向对象: 把所需的资源封装成类, 当有需求时, 可以用类来构建对象, 让多个对象共同完成任务
+ *
+ * 面向对象的三大特性: 封装, 继承, 多态
+ * 1. 封装: 把数据和方法存放在一起, 形成一个类, 对外隐藏内部的实现细节, 仅对外暴露可供调用的接口 来实现功能
+ * 2. 继承: 一个类可以从另一个类那里继承现有的数据/方法
+ * 3. 多态: 同一个接口/方法, 在不同的对象上可以表现出不同的行为
+ *
+ *
+ * 封装:
+ * 语法:
+ * class 类名{
+ *     3个权限控制符
+ *     public  // 公有
+ *     protected // 保护 - 子类、类内 可以使用
+ *     private // 私有 - 只允许类内访问
+ * }
+ *
+ * 使用类的流程
+ * 1. 定义类: 一般情况下是定义在头文件中,
+ */
+
+#include <iostream>
+using namespace std;
+
+// 定义一个类
+class Student
+{
+public: // 公有
+      string name;
+      int age;
+      void set_sex(int a)
+      {
+            _sex = a; // 类内 通过函数 访问私有成员
+      }
+      void cout_sex()
+      {
+            if (_sex == 0)
+            {
+                  cout << "男" << endl;
+            }
+            else
+            {
+                  cout << "女" << endl;
+            }
+      }
+
+protected: // 保护 - 子类、类内 可以使用
+private:   // 私有 - 只允许类内访问
+      string _name;
+      int _sex;
+};
+
+int main()
+{
+      // 创建对象
+      Student zs;
+      // zs._name = "张三"; // 错误, _name和_sex是private的, 只能在类(的括号)内访问
+
+      zs.name = "张三"; // 正确, name是public的, 可以在类外访问
+      zs.age = 18;
+
+      zs.set_sex(1); // 设置性别
+      zs.cout_sex(); // 输出性别
+
+      return 0;
+}
