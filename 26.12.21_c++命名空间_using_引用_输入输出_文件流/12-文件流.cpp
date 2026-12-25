@@ -1,6 +1,9 @@
-#include <iostream>
 
-#include <fstream>
+// stream [striːm] 流
+
+
+#include <iostream> // io 流
+#include <fstream> // file 流
 
 using namespace std;
 
@@ -12,8 +15,12 @@ int main()
        * ios::in  以读方式打开文件
        * ios::out  以写方式打开文件
        * ios::app  以追加方式打开文件
-       * ios::ate  以读方式打开文件, 文件指针指向文件末尾
+       * ios::ate  以读写方式打开文件, 文件指针指向文件末尾
        * ios::trunc 如果文件存在, 则清空文件(截断)
+       * ios::binary 以二进制模式打开文件，不做文本换行符转换
+       * - 文本模式：Windows 下 `\n` 和 `\r\n` 自动转换；
+       * - binary 模式：原样读写字节，适合图片、结构体、音频等。
+       * 
        * 此时, file是文件描述符
        */
 

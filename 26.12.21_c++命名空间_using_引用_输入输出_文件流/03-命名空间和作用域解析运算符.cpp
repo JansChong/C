@@ -1,12 +1,13 @@
 #include <iostream>
 
-// 涉及 c语音的文件, 写到 extern "C" 中
+// 涉及 c语言的文件, 写到 extern "C" 中
 extern "C"
 {
 #include <stdio.h>
 }
 
-// c++ 支持两个函数名字一样, 实现的功能不一样
+// C++ 支持两个函数名字一样, 实现的功能不一样
+
 // 命名空间: 解决名字冲突
 // 语法: 关键字: namespace 名字{内容}
 namespace A
@@ -14,7 +15,7 @@ namespace A
       int a = 10;
       int show(void)
       {
-            printf("A::show\n"); // c++不支持, 导入stdio.h
+            printf("A::show\n"); // c++不支持printf, 导入stdio.h
             return 0;
       }
 }
@@ -24,7 +25,7 @@ namespace B
       int a = 20;
       int show(void)
       {
-            printf("B::show\n"); // c++不支持, 导入stdio.h
+            printf("B::show\n"); // c++不支持printf, 导入stdio.h
             return 0;
       }
 }
@@ -37,9 +38,9 @@ int main(void)
       B::show(); // 调用函数 --> 成功
 
       // printf("A::a = %d\n", a); // 不知道使用哪一个的a --> 报错
-      printf("A::a = %d\n", A::a); // 成功
-      printf("B::a = %d\n", B::a); // 成功
-
+      printf("A::a = %d\n", A::a); // 成功 10
+      printf("B::a = %d\n", B::a); // 成功 20
+ 
       // c++的输出语句 --> cout 在命名空间std中, 语法: std::cout
       std::cout << "hello world" << '\n';
       std::cout << A::a << '\n';             // 10

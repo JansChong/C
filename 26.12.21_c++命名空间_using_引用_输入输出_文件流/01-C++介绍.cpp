@@ -1,9 +1,46 @@
-编译器: 
-更新 apt 源: sudo apt update
+/*
+    C语言：面向过程
+    核心： 按步骤去完成，关注“怎么做”
 
-c语音: gcc
-sudo apt install gcc
+    C++： 面向对象
+    核心： 按事物分类，关注“谁来做”
+    抽象出几个对象：
+    1. 厨师 --》  会做饭
+    2. 厨具 --》  做饭
+    3. 食材 --》  做饭
+    让各个对象相互配合完成任务/目标，而不是一步一步的去写死整个流程
 
-g++: g++
-sudo apt install g++
+    总结：
+    面向过程：一步一步去执行，像“说明书”
+    面向对象： 把所需要的素材抽象成对象，像“搭积木”
 
+    C语言是C++的子集，C语言是C++的一部分
+    C++完全兼容C语言，并且还提供了更加强大的现代编程范式。
+
+    C++相比C语言：
+    C语言的文件后缀： .c .C
+    C++的文件后缀： .cpp(常用) .c++(少见但合法) .cc(Linux常用) .cxx(老标准采用)
+
+    头文件：
+    C语言： .h
+    C++:    .h      .hpp(推荐)  .hxx    .hh
+
+    编译器：
+    更新 apt 源: sudo apt update
+
+
+    C语言： gcc
+    sudo apt install gcc
+
+    g++ :   g++
+    sudo apt install g++
+
+
+    编译命令：
+    C语言：  gcc main.c -o main
+    C++：  g++ main.cpp -o main
+
+
+
+
+*/

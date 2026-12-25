@@ -1,18 +1,16 @@
 #include <stdio.h>
 
-int main(int argc, char const *argv[])
+// C语言是不允许出现两个相同名字的函数/变量的
+int show(void)
 {
-      // c 不支持 同名的变量或函数 
-
-      int show(void)
-      {
-            printf("A::show\n"); 
-            return 0;
-      }
-
-      int show(void)
-      {
-            printf("B::show\n");
-            return 0;
-      }
+      printf("A::show\n");
+      return 0;
 }
+
+int show(void)
+{
+      printf("B::show\n");
+      return 0;
+}
+
+int main() {}
