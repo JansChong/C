@@ -14,6 +14,7 @@ public:
 class Rectangle : public Shape
 {
 public:
+      //初始化列表
       Rectangle(int a, int b) : width(a), height(b) {};
       /**
        * 求面积
@@ -21,15 +22,15 @@ public:
        * @param height 高度
        * return 面积
        */
-      virtual int
-      getArea()
+      virtual int getArea()
       {
             int area = width * height;
             return area;
       }
 
 private:
-      int width, int height;
+      int width;
+      int height;
 };
 
 // 圆形
