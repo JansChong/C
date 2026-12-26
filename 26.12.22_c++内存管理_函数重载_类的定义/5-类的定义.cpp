@@ -121,13 +121,13 @@ private:        // 私有： 只允许类内访问
 int main(void)
 {
     student zs;
-    // zs.name = "zhangsan";
-    // zs.age = 18;
+    // zs.name_ = "zhangsan"; // 此时访问不到name_， 因为私有属性只能类内访问
+    // zs.age_ = 18; // 同理
     // cout << zs.name << endl;
     // cout << zs.age << endl;
 
     zs.setname("zhangsan");
-    zs.coutname();
+    zs.coutname(); // zhangsan
 }
 
 /*

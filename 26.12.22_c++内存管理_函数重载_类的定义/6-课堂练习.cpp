@@ -2,6 +2,14 @@
 #include <iostream>
 using namespace std;
 
+/*
+    练习： 设计一个学生类
+    属性： 姓名、性别、年龄（设置为私有）
+    行为： 学习、睡觉、吃饭设置为公有
+    创建一个学生的对象，通过这个对象来完成调用成员函数和属性的赋值。
+*/
+
+
 // 定义一个类
 class Student
 {
@@ -94,5 +102,5 @@ int main()
       s3->learn("李四"); // 李四 正在学习
       s3->eat("李四");   // 李四 正在吃饭
       s3->sleep("李四"); // 李四 正在睡觉
-      delete s3;
+      delete s3; // new是在堆上面申请空间， 所以记得delete
 }
