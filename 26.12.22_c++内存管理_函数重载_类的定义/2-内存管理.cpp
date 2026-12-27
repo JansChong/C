@@ -23,7 +23,7 @@ int main()
       // int *p = new int; // 申请一个int大小的空间
       // int *q = new int[10]; // 申请10个int大小的空间
       // delete p; // 释放一个int大小的空间
-      // delete[] q; // 释放10个int大小的空间, []内不需要加数字,  (我是从后面回来的,注意 delete[] q; 这种写法只能删除数组成员类型相同的情况(比如int数组),  如果是 类的实例对象数组 `Base *a[3] = {new cat(), new dog(), new fish()};`, 数组中的成员不一定类型一样(虽然他们有共同的父类) 这时候 delete[] a 的写法就不能释放内存了  -- `a` 本身是栈上数组，不是 `new[]` 分配出来的，`delete[] a` 直接 UB, 另外三个new出来的对象没有delete掉 内存泄漏)
+      // delete[] q; // 释放10个int大小的空间, []内不需要加数字,  (我是从后面回来的,注意 delete[] q; 这种写法只能删除数组成员类型相同的情况(比如int数组),  如果是 类的实例对象数组 `Base *a[3] = {new cat(), new dog(), new fish()};`, 数组中的成员不一定类型一样(虽然他们有共同的父类) 这时候 delete[] a 的写法就不能释放内存了  -- `a` 本身是栈上数组，不是 `new[]` 分配出来的，`delete[] a` 直接 UB, 另外三个new出来的对象没有delete掉 内存泄漏, 所以需要单独delete a[0], delete a[1] ...)
 
       // int *p = new int(10); // 申请一个int大小的空间, 并且初始化为10
       // cout << p << endl; // 输出的是p的地址
