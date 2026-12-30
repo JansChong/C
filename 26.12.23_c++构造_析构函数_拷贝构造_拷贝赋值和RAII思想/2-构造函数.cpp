@@ -51,6 +51,8 @@ public:
       // 成员函数要用类的对象调用
       void show(void)
       {
+            // this是一个指针, 指向实例对象
+            // this->name 简写为 name
             cout << name << "今年" << age << "岁,考了" << score << "分" << endl;
       }
 

@@ -12,7 +12,7 @@
  * 语法:
  * class 类名{
  *     3个权限控制符
- *     public  // 公有
+ *     public  // 公有 - 类内，类外，子类都可以访问
  *     protected // 保护 - 子类、类内 可以使用
  *     private // 私有 - 只允许类内访问
  * }
@@ -27,7 +27,7 @@ using namespace std;
 // 定义一个类
 class Student
 {
-public: // 公有
+public: // 公有 - 类内，类外，子类都可以访问
       string name;
       int age;
       void set_sex(int a)
