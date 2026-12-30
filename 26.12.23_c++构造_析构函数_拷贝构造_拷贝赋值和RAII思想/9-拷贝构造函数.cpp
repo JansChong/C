@@ -71,7 +71,7 @@ int main()
 
   // --- 
 
-  // 拷贝赋值此时有问题, 也会double free
+  // 拷贝赋值 此时仍有问题, 也会double free
   Data a1(10, "hello");
   Data b2(5, "test");
   // 拷贝赋值: b2是已经存在的对象，它本来就有一块 `new` 出来的内存。
